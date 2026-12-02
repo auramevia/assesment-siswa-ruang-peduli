@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi Siswa - Ruang Peduli</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+    <div class="halaman-formulir">
+
+        <div class="header-formulir">
+            <h2>Buat Akun Siswa</h2>
+            <p>
+                Selamat datang di Ruang Peduli.
+                Silakan lengkapi data untuk membuat akun.
+            </p>
+        </div>
+
+        <div class="kotak-formulir">
+
+            <div class="judul-data-riwayat">
+                <h3>Registrasi Akun</h3>
+                <p>Isi informasi berikut dengan benar.</p>
+            </div>
+
+            <form action="/register" method="POST">
+
+                <div class="grup-input">
+                    <label for="nama">Nama Lengkap</label>
+                    <input
+                        type="text"
+                        id="nama"
+                        name="nama"
+                        placeholder="Masukkan nama lengkap"
+                        required
+                    >
+                </div>
+
+                <div class="grup-input">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Buat username"
+                        required
+                    >
+                </div>
+
+                <div class="grup-input">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Buat password"
+                        required
+                    >
+                </div>
+
+                <div class="grup-input">
+                    <label for="konfirmasi_password">
+                        Konfirmasi Password
+                    </label>
+                    <input
+                        type="password"
+                        id="konfirmasi_password"
+                        name="konfirmasi_password"
+                        placeholder="Masukkan ulang password"
+                        required
+                    >
+                </div>
+
+                <div class="aksi-formulir">
+                    <button type="submit" class="tombol-kirim">
+                        Daftar Sekarang
+                    </button>
+
+                    <a href="/" class="kembali-dashboard">
+                        Sudah punya akun? Login
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/main.css">
+    <title>Audit Log</title>
+</head>
+<body>
+    <div class="halaman-formulir">
+
+        <div class="header-formulir">
+            <h2>Riwayat Aktivitas Pengguna</h2>
+            <p>Catatan aktivitas siswa dan petugas dalam aplikasi.</p>
+        </div>
+
+        <div class="kotak-formulir">
+
+            <div class="judul-data-riwayat">
+                <h3>Daftar Audit Log</h3>
+                <p>Riwayat aktivitas yang tercatat di dalam sistem.</p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Nama Pengguna</th>
+                        <th>Aktivitas</th>
+                        <th>Keterangan</th>
+                        <th>Waktu</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% if (daftarLog.length > 0) { %>
+                        <% daftarLog.forEach((item, index) => { %>
+                            <tr>
+                                <td><%= index + 1 %></td>
+                                <td><%= item.nama || 'Pengguna tidak ditemukan' %></td>
+                                <td><%= item.aktivitas %></td>
+                                <td><%= item.keterangan %></td>
+                                <td>
+                                    <%= item.created_at
+                                        ? new Date(item.created_at).toLocaleString('id-ID')
+                                        : '-' %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="5">Belum ada aktivitas yang tercatat.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+
+            <br>
+
+            <a href="/petugas/dashboard" class="tombol-kembali">Kembali ke Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

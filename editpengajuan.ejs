@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="halaman-formulir">
+        <div class="header-formulir">
+            <h2>Edit Pengajuan</h2>
+            <p>Perbarui informasi kondisi siswa.</p>
+        </div>
+
+        <div class="kotak-formulir">
+            <div class="kotak-formulir">
+                <form action="/siswa/pengajuan/<%= pengajuan.id_pengajuan %>/edit" method="POST">
+
+                    <div class="judul-kelompok-form">
+                        <h3>01. Informasi Tempat Tinggal</h3>
+                        <p>Perbarui informasi tempat tinggalmu.</p>
+                    </div>
+
+                    <div class="grup-input">
+                        <label for="alamat">Alamat Tempat Tinggal</label>
+                        <textarea id="alamat" name="alamat" required><%= pengajuan.alamat %></textarea>
+                    </div>
+
+                    <div class="grup-input">
+                        <label for="status_tinggal">Status Tempat Tinggal</label>
+                        <select id="status_tinggal" name="status_tinggal" required>
+                            <option value="Milik sendiri" <%= pengajuan.status_tinggal === 'Milik sendiri' ? 'selected' : '' %>>Milik sendiri</option>
+                            <option value="Rumah orang tua" <%= pengajuan.status_tinggal === 'Rumah orang tua' ? 'selected' : '' %>>Rumah orang tua</option>
+                            <option value="Kontrak" <%= pengajuan.status_tinggal === 'Kontrak' ? 'selected' : '' %>>Kontrak</option>
+                            <option value="Kos" <%= pengajuan.status_tinggal === 'Kos' ? 'selected' : '' %>>Kos</option>
+                        </select>
+                    </div>
+
+                    <div class="grup-input">
+                        <label for="kondisi_hunian">Kondisi Hunian</label>
+                        <textarea id="kondisi_hunian" name="kondisi_hunian" required><%= pengajuan.kondisi_hunian %></textarea>
+                    </div>
+
+                    <div class="grup-input">
+                        <label for="kondisi_keluarga">Dengan siapa kamu tinggal saat ini?</label>
+                        <select id="kondisi_keluarga" name="kondisi_keluarga" required>
+                            <option value="Bersama kedua orang tua" <%= pengajuan.kondisi_keluarga === 'Bersama kedua orang tua' ? 'selected' : '' %>>Bersama kedua orang tua</option>
+                            <option value="Bersama ayah" <%= pengajuan.kondisi_keluarga === 'Bersama ayah' ? 'selected' : '' %>>Bersama ayah</option>
+                            <option value="Bersama ibu" <%= pengajuan.kondisi_keluarga === 'Bersama ibu' ? 'selected' : '' %>>Bersama ibu</option>
+                            <option value="Bersama wali atau keluarga" <%= pengajuan.kondisi_keluarga === 'Bersama wali atau keluarga' ? 'selected' : '' %>>Bersama wali atau keluarga</option>
+                            <option value="Tidak ingin menjawab" <%= pengajuan.kondisi_keluarga === 'Tidak ingin menjawab' ? 'selected' : '' %>>Tidak ingin menjawab</option>
+                        </select>
+                    </div>
+
+                    <div class="judul-kelompok-form">
+                        <h3>02. Kondisi Keluarga</h3>
+                        <p>Perbarui informasi kondisi ekonomi keluarga.</p>
+                    </div>
+
+                    <div class="grup-input">
+                        <label for="kondisi_ekonomi">Bagaimana kondisi ekonomi keluargamu?</label>
+                        <select id="kondisi_ekonomi" name="kondisi_ekonomi">
+                            <option value="">Pilih kondisi ekonomi</option>
+                            <option value="Sangat mencukupi" <%= pengajuan.kondisi_ekonomi === 'Sangat mencukupi' ? 'selected' : '' %>>Sangat mencukupi</option>
+                            <option value="Cukup" <%= pengajuan.kondisi_ekonomi === 'Cukup' ? 'selected' : '' %>>Cukup</option>
+                            <option value="Kurang mencukupi" <%= pengajuan.kondisi_ekonomi === 'Kurang mencukupi' ? 'selected' : '' %>>Kurang mencukupi</option>
+                            <option value="Sangat kurang mencukupi" <%= pengajuan.kondisi_ekonomi === 'Sangat kurang mencukupi' ? 'selected' : '' %>>Sangat kurang mencukupi</option>
+                            <option value="Tidak ingin menjawab" <%= pengajuan.kondisi_ekonomi === 'Tidak ingin menjawab' ? 'selected' : '' %>>Tidak ingin menjawab</option>
+                        </select>
+                    </div>
+
+                    <div class="aksi-formulir">
+                        <button type="submit" class="tombol-kirim">Simpan Perubahan</button>
+                        <a href="/siswa/riwayat" class="kembali-dashboard">Batal</a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

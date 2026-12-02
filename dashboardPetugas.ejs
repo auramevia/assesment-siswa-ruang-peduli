@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="halaman-dashboard">
+        <aside class="sidebar">
+            <div class="identitas-aplikasi">
+                <h2>Ruang Peduli</h2>
+                <p>Panel Petugas</p>
+            </div>
+
+            <nav class="menu-sidebar">
+                <a href="/petugas/dashboard" class="menu-aktif">Dashboard</a>
+                <a href="/petugas/pengajuan">Data Pengajuan</a>
+                <a href="/petugas/rekap">Rekap Pengajuan</a>
+                <a href="/petugas/audit-log">Audit Log</a>
+            </nav>
+
+            <div class="menu-logout">
+                <a href="/logout">Logout</a>
+            </div>
+        </aside>
+
+        <main class="konten-dashboard">
+
+            <header class="header-dashboard">
+                <div class="judul-halaman">
+                    <h2>Dashboard Petugas</h2>
+                    <p>Kelola dan pantau data kondisi siswa.</p>
+                </div>
+
+                <div class="profil-header">
+                    <div class="informasi-profil">
+                        <h4>Panel Petugas</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+            </header>
+
+            <section class="isi-dashboard">
+
+                <div class="sambutan-siswa">
+                    <h2>Selamat Datang, Petugas!</h2>
+                    <p>
+                        Kelola pengajuan kondisi siswa dan pantau
+                        kebutuhan dukungan dari sekolah melalui
+                        halaman ini.
+                    </p>
+                </div>
+
+                <div class="bagian-riwayat">
+                    <div class="judul-riwayat">
+                        <div>
+                            <h3>Menu Pengelolaan</h3>
+                            <p>Pilih menu untuk mulai bekerja.</p>
+                        </div>
+                    </div>
+
+                    <div class="daftar-menu-petugas">
+                        <a href="/petugas/pengajuan" class="kartu-menu-petugas">
+                            <h3>Data Pengajuan</h3>
+                            <p>Lihat dan kelola pengajuan siswa.</p>
+                        </a>
+
+                        <a href="/petugas/rekap" class="kartu-menu-petugas">
+                            <h3>Rekap Pengajuan</h3>
+                            <p>Pantau ringkasan data pengajuan.</p>
+                        </a>
+
+                        <a href="/petugas/audit-log" class="kartu-menu-petugas">
+                            <h3>Audit Log</h3>
+                            <p>Lihat riwayat aktivitas siswa dan petugas</p>
+                        </a>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+</body>
+</html>

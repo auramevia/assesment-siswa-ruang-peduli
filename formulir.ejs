@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="halaman-formulir">
+
+        <div class="header-formulir">
+            <h2>Formulir Kondisi Siswa</h2>
+            <p>
+                Silakan lengkapi informasi berikut dengan jujur
+                agar sekolah dapat memahami kebutuhanmu.
+            </p>
+        </div>
+
+        <div class="kotak-formulir">
+
+            <form action="/siswa/formulir" method="POST" enctype="multipart/form-data">
+
+                <div class="judul-kelompok-form">
+                    <h3>01. Informasi Tempat Tinggal</h3>
+                    <p>Informasi mengenai tempat tinggal saat ini.</p>
+                </div>
+
+                <div class="grup-input">
+                    <label for="alamat">Alamat Tempat Tinggal</label>
+                    <textarea id="alamat" name="alamat"
+                        placeholder="Masukkan alamat tempat tinggal"
+                        required></textarea>
+                </div>
+
+                <div class="grup-input">
+                    <label for="status_tinggal">Status Tempat Tinggal</label>
+                    <select id="status_tinggal" name="status_tinggal" required>
+                        <option value="">Pilih status tempat tinggal</option>
+                        <option value="Milik sendiri">Milik sendiri</option>
+                        <option value="Rumah orang tua">Rumah orang tua</option>
+                        <option value="Kontrak">Kontrak</option>
+                        <option value="Kos">Kos</option>
+                    </select>
+                </div>
+
+                        <div class="grup-input">
+                            <label for="kondisi_hunian">Kondisi Hunian</label>
+
+                            <textarea
+                                id="kondisi_hunian"
+                                name="kondisi_hunian"
+                                placeholder="Ceritakan kondisi tempat tinggalmu"
+                                required></textarea>
+                        </div>
+
+                <div class="grup-input">
+                    <label for="kondisi_keluarga">
+                        Dengan siapa kamu tinggal saat ini?
+                    </label>
+
+                    <select id="kondisi_keluarga"
+                        name="kondisi_keluarga" required>
+
+                        <option value="">Pilih kondisi keluarga</option>
+                        <option value="Bersama kedua orang tua">
+                            Bersama kedua orang tua
+                        </option>
+                        <option value="Bersama ayah">
+                            Bersama ayah
+                        </option>
+                        <option value="Bersama ibu">
+                            Bersama ibu
+                        </option>
+                        <option value="Bersama wali atau keluarga">
+                            Bersama wali atau keluarga
+                        </option>
+                        <option value="Tidak ingin menjawab">
+                            Tidak ingin menjawab
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="judul-kelompok-form">
+                    <h3>02. Kondisi Keluarga</h3>
+                    <p>Informasi mengenai keadaan keluarga.</p>
+                </div>
+
+               <div class="grup-input">
+                    <label for="kondisi_ekonomi">
+                        Bagaimana kondisi ekonomi keluargamu?
+                    </label>
+
+                    <select id="kondisi_ekonomi" name="kondisi_ekonomi">
+                        <option value="">Pilih kondisi ekonomi</option>
+                        <option value="Sangat mencukupi">Sangat mencukupi</option>
+                        <option value="Cukup">Cukup</option>
+                        <option value="Kurang mencukupi">Kurang mencukupi</option>
+                        <option value="Sangat kurang mencukupi">Sangat kurang mencukupi</option>
+                        <option value="Tidak ingin menjawab">Tidak ingin menjawab</option>
+                    </select>
+                </div>
+
+                    <div class="judul-kelompok-form">
+                        <h3>03. Foto Pendukung</h3>
+                        <p>Unggah foto pendukung jika diperlukan</p>
+                    </div>
+
+                    <div class="grup-input">
+                    <label>Format file: JPG, JPEG, atau PNG. Maksimal ukuran 2 MB.</label>
+
+                    <label for="foto" class="tombol-upload">
+                        <span>＋</span> Pilih Foto
+                    </label>
+
+                    <input
+                        type="file"
+                        id="foto"
+                        name="foto"
+                        accept="image/jpeg, image/png"
+                        hidden
+                    >
+
+                    <p id="nama-file">Belum ada foto dipilih</p>
+
+                    <img
+                        id="preview-foto"
+                        src=""
+                        alt="Preview foto"
+                        style="display: none; width: 200px; margin-top: 15px; border-radius: 10px;"
+                    >
+                </div>
+
+                <div class="aksi-formulir">
+                    <button type="submit" class="tombol-kirim">
+                        Kirim Pengajuan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        const inputFoto = document.getElementById('foto');
+        const previewFoto = document.getElementById('preview-foto');
+        const namaFile = document.getElementById('nama-file');
+
+        inputFoto.addEventListener('change', function () {
+            const file = this.files[0];
+
+            if (file) {
+                previewFoto.src = URL.createObjectURL(file);
+                previewFoto.style.display = 'block';
+                namaFile.textContent = file.name;
+            } else {
+                previewFoto.style.display = 'none';
+                namaFile.textContent = 'Belum ada foto dipilih';
+            }
+        });
+    </script>
+</body>
+</html>

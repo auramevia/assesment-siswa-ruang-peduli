@@ -1,0 +1,974 @@
+/* Mengatur tampilan dasar */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #E8EDF1;
+    color: #354B60;
+}
+
+/* Membuat halaman login berada di tengah layar */
+.halaman-login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Mengatur posisi bagian form */
+.bagian-form {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Kotak login */
+.kotak-login {
+    width: 100%;
+    max-width: 420px;
+    background-color: #FFFFFF;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(53, 75, 96, 0.10);
+    margin-top: 100px;
+}
+
+/* Judul kecil */
+.judul-kecil {
+    color: #718CA6;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Judul login */
+.kotak-login h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+/* Deskripsi */
+.deskripsi {
+    color: #82909B;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Label input */
+.kotak-login label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Kolom input */
+.kotak-login input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #DCE3E8;
+    border-radius: 8px;
+    background-color: white;
+    font-size: 14px;
+}
+
+/* Efek saat kolom dipilih */
+.kotak-login input:focus {
+    outline: none;
+    border-color: #718CA6;
+}
+
+/* Tombol login */
+.kotak-login button {
+    width: 100%;
+    padding: 15px;
+    background-color: #718CA6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.kotak-login button:hover {
+    background-color: #526F89;
+}
+
+/* Catatan bawah */
+.catatan {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 12px;
+    color: #929DA6;
+}
+
+
+/* SIDEBAR DASHBOARD SISWA */
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #718CA6, #526F89);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    color: white;
+}
+
+/* Identitas aplikasi */
+.identitas-aplikasi {
+    text-align: left;
+    margin-bottom: 55px;
+    padding: 0 10px;
+}
+
+.identitas-aplikasi h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.identitas-aplikasi p {
+    font-size: 14px;
+    color: #E7EDF2;
+}
+
+/* Menu navigasi */
+.menu-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-sidebar a,
+.menu-logout a {
+    text-decoration: none;
+    color: white;
+    padding: 14px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* Menu aktif */
+.menu-sidebar a.menu-aktif {
+    background-color: #F8F7F4;
+    color: #354B60;
+    font-weight: bold;
+}
+
+/* Efek saat menu diarahkan */
+.menu-sidebar a:hover,
+.menu-logout a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Menu logout */
+.menu-logout {
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 20px;
+}
+
+
+/* HEADER DASHBOARD */
+
+.header-dashboard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 35px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E8EDF1;
+}
+
+/* Judul halaman */
+.judul-halaman h2 {
+    font-size: 24px;
+    color: #354B60;
+    margin-bottom: 7px;
+}
+
+.judul-halaman p {
+    font-size: 13px;
+    color: #82909B;
+}
+
+/* Informasi profil */
+.profil-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.informasi-profil {
+    text-align: right;
+}
+
+.informasi-profil h4 {
+    font-size: 14px;
+    color: #354B60;
+    margin-bottom: 5px;
+}
+
+.informasi-profil p {
+    font-size: 12px;
+    color: #82909B;
+}
+
+
+/* ISI DASHBOARD */
+
+.konten-dashboard {
+    flex: 1;
+    min-width: 0;
+    background:
+        radial-gradient(circle at 90% 10%, #E5EDF4 0%, transparent 35%),
+        #F8F7F4;
+}
+
+/* Area isi dashboard */
+.isi-dashboard {
+    padding: 35px;
+}
+
+/* Sambutan siswa */
+
+/* Sambutan siswa */
+.sambutan-siswa {
+    margin-bottom: 35px;
+    padding: 10px 5px;
+}
+
+.sambutan-siswa h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #354B60;
+    letter-spacing: -0.7px;
+    margin-bottom: 12px;
+}
+
+.sambutan-siswa p {
+    font-size: 14px;
+    color: #82909B;
+    line-height: 1.9;
+    max-width: 620px;
+}
+
+/* Kartu status */
+
+.kartu-status {
+    width: 100%;
+    background: linear-gradient(120deg, #FFFFFF 0%, #EDF3F8 75%, #F9EDE7 100%);
+    padding: 35px;
+    border: 1px solid #E5EBF0;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 10px 30px rgba(53, 75, 96, 0.07);
+    margin-bottom: 35px;
+    transition: 0.3s ease;
+}
+
+.kartu-status:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(53, 75, 96, 0.10);
+}
+
+
+.label-status {
+    color: #718CA6;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.informasi-status h3 {
+    font-size: 23px;
+    color: #354B60;
+    margin-bottom: 8px;
+}
+
+.informasi-status p:last-child {
+    font-size: 13px;
+    color: #82909B;
+}
+
+/* Tombol formulir */
+.tombol-formulir {
+    background-color: #718CA6;
+    color: white;
+    text-decoration: none;
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.tombol-formulir:hover {
+    background-color: #526F89;
+}
+
+/* Riwayat pengajuan */
+.bagian-riwayat {
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(53, 75, 96, 0.04);
+}
+
+.bagian-riwayat h3 {
+    font-size: 19px;
+    color: #354B60;
+    margin-bottom: 12px;
+}
+
+.bagian-riwayat p {
+    font-size: 13px;
+    color: #929DA6;
+}
+
+/* LAYOUT UTAMA DASHBOARD */
+
+.halaman-dashboard {
+    display: flex;
+    flex-direction: row;
+    min-height: 100vh;
+    width: 100%;
+    align-items: stretch;
+}
+
+.konten-dashboard {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+
+/* ============================= */
+/* HALAMAN FORMULIR SISWA */
+/* ============================= */
+
+.halaman-formulir {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 45px 25px;
+}
+
+/* Header formulir */
+.header-formulir {
+    margin-bottom: 28px;
+}
+
+.kembali-dashboard {
+    border: none;
+    background: #718CA6;
+    color: #FFFFFF;
+    padding: 13px 25px;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-left: 10px;
+    text-decoration: none;
+}
+
+.kembali-dashboard:hover {
+    background: #354B60;
+    transform: translateY(-2px);
+}
+
+.header-formulir h2 {
+    color: #354B60;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.header-formulir p {
+    color: #8A98A6;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Kotak utama formulir */
+.kotak-formulir {
+    background: #FFFFFF;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(53, 75, 96, 0.06);
+}
+
+/* Judul kelompok pertanyaan */
+.judul-kelompok-form {
+    border-bottom: 1px solid #EAEFF3;
+    padding-bottom: 16px;
+    margin: 10px 0 25px;
+}
+
+.judul-kelompok-form h3 {
+    color: #354B60;
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.judul-kelompok-form p {
+    color: #8A98A6;
+    font-size: 12px;
+}
+
+/* Kelompok input */
+.grup-input {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.grup-input label {
+    color: #354B60;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.grup-input input,
+.grup-input select,
+.grup-input textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #E1E7ED;
+    border-radius: 10px;
+    background: #FBFCFD;
+    color: #354B60;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.grup-input textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.grup-input input:focus,
+.grup-input select:focus,
+.grup-input textarea:focus {
+    border-color: #718CA6;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(113, 140, 166, 0.10);
+}
+
+/* Tombol kirim */
+.aksi-formulir {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+.tombol-kirim {
+    border: none;
+    background: #718CA6;
+    color: #FFFFFF;
+    padding: 13px 25px;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tombol-kirim:hover {
+    background: #354B60;
+    transform: translateY(-2px);
+}
+
+/* Notifikasi pengajuan berhasil */
+.notifikasi-sukses {
+    background: #EAF0F5;
+    color: #354B60;
+    padding: 15px 20px;
+    border: 1px solid #C5D5E2;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+
+/* Judul bagian riwayat */
+.judul-data-riwayat {
+    margin-bottom: 25px;
+}
+
+.judul-data-riwayat h3 {
+    font-size: 18px;
+    color: #354B60;
+    margin-bottom: 6px;
+}
+
+.judul-data-riwayat p {
+    font-size: 12px;
+    color: #8795A3;
+}
+
+/* Daftar kartu riwayat */
+.daftar-riwayat {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Kartu setiap pengajuan */
+.kartu-riwayat {
+    background: #FFFFFF;
+    border: 1px solid #E6EAF0;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 4px 15px rgba(53, 75, 96, 0.05);
+}
+
+/* Bagian tanggal dan status */
+.bagian-atas-riwayat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #EDF0F3;
+}
+
+.label-tanggal,
+.detail-riwayat span,
+.pesan-riwayat span {
+    font-size: 10px;
+    font-weight: 600;
+    color: #8795A3;
+    letter-spacing: 0.7px;
+}
+
+.tanggal-riwayat {
+    font-size: 13px;
+    font-weight: 600;
+    color: #354B60;
+    margin-top: 6px;
+}
+
+/* Label status */
+.status-riwayat {
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+    background: #FDF1D8;
+    color: #9A702A;
+}
+
+.status-diproses {
+    background: #E7F0F8;
+    color: #547A9D;
+}
+
+.status-selesai {
+    background: #E4F2EA;
+    color: #4C8061;
+}
+
+/* Detail alamat */
+.detail-riwayat {
+    padding: 17px 0;
+}
+
+.detail-riwayat p,
+.pesan-riwayat p {
+    font-size: 13px;
+    color: #354B60;
+    margin-top: 7px;
+    line-height: 1.7;
+}
+
+/* Pesan petugas */
+.pesan-riwayat {
+    background: #F5F7F9;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+
+/* Posisi tombol kembali */
+.aksi-kembali {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+/* Tampilan tombol kembali */
+.tombolkembali {
+    display: inline-block;
+    border: none;
+    background: #718CA6;
+    color: #FFFFFF;
+    padding: 13px 25px;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+/* Efek saat kursor diarahkan */
+.tombolkembali:hover {
+    background: #354B60;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+}
+
+/* Efek saat tombol ditekan */
+.tombolkembali:active {
+    transform: translateY(1px);
+}
+
+/* Tombol edit pengajuan */
+.aksi-edit {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+
+.aksi-edit a {
+    background: #718CA6;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.aksi-edit a:hover {
+    background: #354B60;
+    transform: translateY(-2px);
+}
+
+/* Menu dashboard petugas */
+.daftar-menu-petugas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.kartu-menu-petugas {
+    display: block;
+    background: #FFFFFF;
+    padding: 28px;
+    border: 1px solid #E5EAF0;
+    border-radius: 16px;
+    text-decoration: none;
+    color: #354B60;
+    box-shadow: 0 8px 25px rgba(53, 75, 96, 0.06);
+    transition: 0.3s;
+}
+
+.kartu-menu-petugas:hover {
+    transform: translateY(-4px);
+    border-color: #718CA6;
+}
+
+.kartu-menu-petugas h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.kartu-menu-petugas p {
+    font-size: 13px;
+    color: #82909D;
+}
+
+/* Tampilan tabel pengajuan */
+.kotak-formulir table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.kotak-formulir th,
+.kotak-formulir td {
+    padding: 15px 20px;
+    text-align: left;
+    border-bottom: 1px solid #E8EDF2;
+}
+
+.kotak-formulir th {
+    background: #F4F7FA;
+    color: #354B60;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.kotak-formulir td {
+    font-size: 14px;
+}
+
+/* Detail pengajuan petugas */
+.detail-informasi p {
+    padding: 12px 15px;
+    margin: 8px 0;
+    background: #F4F7FA;
+    border-radius: 8px;
+    color: #354B60;
+    font-size: 14px;
+}
+
+.kotak-formulir h3 {
+    color: #354B60;
+    margin-bottom: 20px;
+}
+
+.kotak-formulir label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #354B60;
+    font-weight: 600;
+}
+
+.kotak-formulir select,
+.kotak-formulir textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DCE3EA;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+.kotak-formulir select:focus,
+.kotak-formulir textarea:focus {
+    outline: none;
+    border-color: #718CA6;
+}
+
+.kotak-formulir textarea {
+    resize: vertical;
+}
+
+/* Tombol detail pengajuan */
+.tombol-detail {
+    display: inline-block;
+    padding: 8px 18px;
+    background: #718CA6;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.tombol-detail:hover {
+    background: #354B60;
+}
+
+/* Tombol simpan perubahan */
+.tombol-utama {
+    padding: 12px 22px;
+    background: #718CA6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tombol-utama:hover {
+    background: #354B60;
+}
+
+.kotak-formulir {
+    margin-bottom: 20px;
+}
+
+.detail-informasi p {
+    padding: 12px 15px;
+    margin: 8px 0;
+    background: #F4F7FA;
+    border-radius: 8px;
+    color: #354B60;
+    font-size: 14px;
+}
+
+/* Kartu rekap pengajuan */
+.kartu-rekap {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.item-rekap {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    border-left: 5px solid #718CA6;
+}
+
+.item-rekap h3 {
+    color: #354B60;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.item-rekap p {
+    color: #718CA6;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.item-rekap:nth-child(2) {
+    border-left-color: #F4CDBD;
+}
+
+.item-rekap:nth-child(3) {
+    border-left-color: #8BAE9B;
+}
+
+.item-rekap:nth-child(4) {
+    border-left-color: #354B60;
+}
+
+@media (max-width: 600px) {
+    .kartu-rekap {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tombol download PDF */
+.tombol-pdf {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 24px;
+    background: #718CA6;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.tombol-pdf:hover {
+    background: #354B60;
+    transform: translateY(-2px);
+}
+
+
+/* Riwayat Pengajuan Siswa */
+.bagian-riwayat {
+    margin-top: 30px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.bagian-riwayat h3 {
+    color: #354B60;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.item-riwayat {
+    margin-top: 18px;
+    padding: 18px;
+    background: #F8F7F4;
+    border-left: 4px solid #718CA6;
+    border-radius: 10px;
+}
+
+.item-riwayat p {
+    color: #526477;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 8px 0;
+}
+
+.item-riwayat strong {
+    color: #354B60;
+}
+
+.tombol-kembali {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 24px;
+    background: #718CA6;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.tombol-kembali:hover {
+    background: #354B60;
+}
+
+.garis-foto {
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+.tombol-upload {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    background-color: #647f9b;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    width: fit-content;
+}
+.tombol-upload:hover {
+    background-color: #506b87;
+}
+
+#nama-file {
+    font-size: 13px;
+    color: #777;
+    margin-top: 10px;
+}

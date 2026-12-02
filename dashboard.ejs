@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/main.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="halaman-dashboard">
+
+        <aside class="sidebar">
+
+            <div class="identitas-aplikasi">
+                <h2>Ruang Peduli</h2>
+                <p>Kondisi Siswa</p>
+            </div>
+
+            <nav class="menu-sidebar">
+
+                <a href="/siswa/dashboard" class="menu-aktif">
+                    Dashboard
+                </a>
+
+                <a href="/siswa/formulir">
+                    Formulir Kondisi Siswa
+                </a>
+
+                <a href="/siswa/riwayat">
+                    Riwayat Pengajuan
+                </a>
+            </nav>
+
+            <div class="menu-logout">
+                <a href="/logout">Logout</a>
+            </div>
+
+        </aside>
+
+
+        <main class="konten-dashboard">
+
+        <header class="header-dashboard">
+
+            <div class="judul-halaman">
+                <h2>Dashboard</h2>
+                <p>Ringkasan informasi pengajuan kondisi siswa</p>
+            </div>
+
+            <div class="profil-header">
+                <div class="informasi-profil">
+                    <h4>Selamat Datang!</h4>
+                    <p>Siswa</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="isi-dashboard">
+            <% if (pesan == '1') { %>
+                <div class="notifikasi-sukses">
+                    Pengajuan kondisi siswa berhasil dikirim!
+                </div>
+            <% } %>
+
+            <div class="sambutan-siswa">
+                <h2>Halo, Teman-Teman!</h2>
+                <p>
+                    Selamat datang di Aplikasi Pendataan Kondisi dan Dukungan Siswa.
+                    Silakan lengkapi data kondisi dirimu agar sekolah
+                    dapat memberikan dukungan yang sesuai.
+                </p>
+            </div>
+
+            <div class="kartu-status">
+                <div class="informasi-status">
+                    <p class="label-status">STATUS PENGAJUAN</p>
+
+                    <% if (pengajuan) { %>
+                        <h3><%= pengajuan.status_pengajuan %></h3>
+                        <p>Pengajuan kondisi siswamu sudah tercatat.</p>
+                    <% } else { %>
+                        <h3>Belum Diajukan</h3>
+                        <p>Silakan isi formulir kondisi siswa terlebih dahulu.</p>
+                    <% } %>
+                </div>
+
+                <a href="/siswa/formulir" class="tombol-formulir">
+                    Isi Formulir
+                </a>
+            </div>
+
+            <div class="bagian-riwayat">
+                <h3>Riwayat Pengajuan</h3>
+
+                <% if (riwayat && riwayat.length > 0) { %>
+
+                    <% riwayat.forEach((item) => { %>
+                        <div class="item-riwayat">
+                            <p><strong>Tanggal:</strong>
+                                <%= new Date(item.created_at).toLocaleDateString('id-ID') %>
+                            </p>
+
+                            <p><strong>Status:</strong>
+                                <%= item.status_pengajuan %>
+                            </p>
+
+                            <p><strong>Pesan Petugas:</strong>
+                                <%= item.pesan_siswa || 'Belum ada pesan dari petugas.' %>
+                            </p>
+                        </div>
+                    <% }) %>
+
+                <% } else { %>
+                    <p>Belum ada riwayat pengajuan.</p>
+                <% } %>
+            </div>
+
+        </section>
+
+        </main>
+    </div>
+
+</body>
+</html>

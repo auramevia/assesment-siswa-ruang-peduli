@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="halaman-formulir">
+
+        <div class="header-formulir">
+            <h2>Detail Pengajuan Siswa</h2>
+            <p>Informasi lengkap kondisi siswa.</p>
+        </div>
+
+        <div class="kotak-formulir">
+            <h3>Informasi Siswa</h3>
+
+            <p>Nama Siswa: <%= pengajuan.nama %></p>
+            <p>Username: <%= pengajuan.username %></p>
+            <p>Alamat: <%= pengajuan.alamat %></p>
+            <p>Status Tinggal: <%= pengajuan.status_tinggal %></p>
+            <p>Kondisi Hunian: <%= pengajuan.kondisi_hunian %></p>
+            <p>Kondisi Keluarga: <%= pengajuan.kondisi_keluarga %></p>
+            <p>Kondisi Ekonomi: <%= pengajuan.kondisi_ekonomi %></p>
+            <p>Status Pengajuan: <%= pengajuan.status_pengajuan %></p>
+            <p>Pesan untuk Siswa: <%= pengajuan.pesan_siswa || 'Belum ada pesan.' %></p>
+
+            <hr class="garis-foto">
+
+            <h3>Foto Pendukung</h3>
+            <% if (pengajuan.foto) { %>
+
+                <img
+                    src="/petugas/foto/<%= encodeURIComponent(pengajuan.foto) %>"
+                    alt="Foto Pendukung Siswa"
+                    style="width: 100%; max-width: 350px; border-radius: 10px; margin-top: 10px;"
+                >
+            <% } else { %>
+                <p>Tidak ada foto pendukung.</p>
+            <% } %>
+        </div>
+
+        <div class="kotak-formulir detail-informasi">
+
+            <h3>Proses Pengajuan</h3>
+
+            <form action="/petugas/pengajuan/<%= pengajuan.id_pengajuan %>/proses" method="POST">
+
+                <label>Status Pengajuan</label>
+                <select name="status_pengajuan">
+                    <option value="menunggu">Menunggu</option>
+                    <option value="diproses">Diproses</option>
+                    <option value="selesai">Selesai</option>
+                </select>
+                <label>Pesan untuk Siswa</label>
+                    <textarea name="pesan_siswa"placeholder="Tuliskan pesan untuk siswa..."rows="4"></textarea>
+                
+                <button type="submit" class="tombol-utama">Simpan Perubahan</button>
+            </form>
+    </div> 
+</body>
+</html>

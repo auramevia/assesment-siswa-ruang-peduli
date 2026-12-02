@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="halaman-formulir">
+        <div class="header-formulir">
+            <h2>Rekap Pengajuan Siswa</h2>
+            <p>Ringkasan status seluruh pengajuan siswa.</p>
+        </div>
+
+        <div class="kartu-rekap">
+
+            <div class="item-rekap">
+                <h3>Menunggu</h3>
+                <p><%= (daftarRekap.find(item => item.status_pengajuan === 'menunggu') || {}).jumlah || 0 %></p>
+            </div>
+
+            <div class="item-rekap">
+                <h3>Diproses</h3>
+                <p><%= (daftarRekap.find(item => item.status_pengajuan === 'diproses') || {}).jumlah || 0 %></p>
+            </div>
+
+            <div class="item-rekap">
+                <h3>Selesai</h3>
+                <p><%= (daftarRekap.find(item => item.status_pengajuan === 'selesai') || {}).jumlah || 0 %></p>
+            </div>
+
+            <div class="item-rekap">
+                <h3>Total Pengajuan</h3>
+                <p><%= daftarRekap.reduce((total, item) => total + item.jumlah, 0) %></p>
+            </div>
+
+            <a href="/petugas/export-pdf" class="tombol-pdf">Download Laporan PDF</a>
+
+        </div>
+    </div>
+</body>
+</html>

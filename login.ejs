@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/main.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="bagian-form">
+        <div class="kotak-login">
+            <p class="judul-kecil">AKSES APLIKASI</p>
+            <h2>Selamat Datang</h2>
+            <p class="deskripsi">Silahkan login menggunakan akun yang sudah terdaftar</p>
+
+            <form action="/login" method="post">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username"
+                    placeholder="Masukkan Username" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                    placeholder="Masukkan password" required>
+
+                <button type="submit">Masuk Ke Aplikasi</button>
+            </form>
+
+            <p class="catatan">
+                Belum punya akun?
+                <a href="/register">Daftar di sini</a>
+            </p>
+
+            <p class="catatan">Gunakan akun siswa atau petugas yang sudah terdaftar</p>
+        </div>
+    </div>
+</body>
+</html>

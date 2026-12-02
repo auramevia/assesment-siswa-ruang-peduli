@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="halaman-formulir">
+
+        <div class="header-formulir">
+            <h2>Riwayat Pengajuan</h2>
+            <p>Pantau perkembangan pengajuan kondisi siswamu.</p>
+        </div>
+
+        <div class="kotak-formulir">
+
+            <div class="judul-data-riwayat">
+                <h3>Data Pengajuan Saya</h3>
+                <p>Daftar pengajuan kondisi siswa yang telah kamu kirim.</p>
+            </div>
+
+            <% if (riwayat.length > 0) { %>
+
+                <div class="daftar-riwayat">
+
+                    <% riwayat.forEach((item) => { %>
+
+                        <div class="kartu-riwayat">
+
+                            <div class="bagian-atas-riwayat">
+                                <div>
+                                    <span class="label-tanggal">TANGGAL PENGAJUAN</span>
+                                    <p class="tanggal-riwayat">
+                                        <%= new Date(item.created_at).toLocaleDateString('id-ID', {
+                                            day: 'numeric',
+                                            month: 'long',
+                                            year: 'numeric'
+                                        }) %>
+                                    </p>
+                                </div>
+
+                                <span class="status-riwayat status-<%= item.status_pengajuan %>">
+                                    <%= item.status_pengajuan %>
+                                </span>
+                            </div>
+
+                            <div class="detail-riwayat">
+                                <span>Alamat Tempat Tinggal</span>
+                                <p><%= item.alamat %></p>
+                            </div>
+
+                            <div class="pesan-riwayat">
+                                <span>Pesan dari Petugas</span>
+                                <p>
+                                    <%= item.pesan_siswa || 'Belum ada pesan dari petugas.' %>
+                                </p>
+                            </div>
+
+                            <div class="aksi-edit">
+                                <a href="/siswa/pengajuan/<%= item.id_pengajuan %>/edit">Edit Pengajuan</a>
+                            </div>
+
+                        </div>
+
+                    <% }) %>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="riwayat-kosong">
+                    <h4>Belum Ada Pengajuan</h4>
+                    <p>Riwayat pengajuanmu akan muncul di sini setelah kamu mengisi formulir.</p>
+                </div>
+
+            <% } %>
+
+            <div class="aksi-kembali">
+                <a href="/siswa/dashboard" class="tombolkembali">
+                    Kembali ke Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
